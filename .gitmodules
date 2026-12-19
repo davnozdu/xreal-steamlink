@@ -1,6 +1,6 @@
 [submodule "ihslib"]
 	path = ihslib
-	url = https://github.com/scaronni/ihslib.git
+	url = https://github.com/davnozdu/ihslib.git
 [submodule "protobuf-c"]
 	path = protobuf-c
 	url = https://github.com/protobuf-c/protobuf-c.git
