@@ -95,7 +95,10 @@ static int menu(char **args) {
     for (;;) {
         int status;
         pid_t rc=waitpid(pid,&status,WNOHANG);
-        if (rc>0) return WIFEXITED(status) ? WEXITSTATUS(status)-10 : -1;
+        if (rc>0) {
+            fprintf(stderr,"Steam menu closed: exit %d signal %d\n",WIFEXITED(status)?WEXITSTATUS(status):-1,WIFSIGNALED(status)?WTERMSIG(status):0);
+            return WIFEXITED(status) ? WEXITSTATUS(status)-10 : -1;
+        }
         if (rc<0 && errno!=EINTR) return -1;
         if (stopping) { close_pin(pid); return -1; }
         usleep(20000);
