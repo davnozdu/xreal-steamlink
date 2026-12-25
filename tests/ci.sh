@@ -3,7 +3,7 @@
 # header has the macOS command).
 set -eu
 cd "$(dirname "$0")/.."; t=$(mktemp -d)
-CC="${CC:-gcc} -g -w -D_GNU_SOURCE -include sys/time.h -Iihslib/include -Iihslib/src -Iihslib/src/session -Iihslib/src/session/channels -Iprotobuf-c"
+CC="${CC:-gcc} -g -w -D_GNU_SOURCE -include time.h -include sys/time.h -Iihslib/include -Iihslib/src -Iihslib/src/session -Iihslib/src/session/channels -Iprotobuf-c"
 # the tests do not free their own windows at exit (macOS has no leak check): look for bad accesses only
 export ASAN_OPTIONS=detect_leaks=0
 LOOSE="-Wl,--unresolved-symbols=ignore-all -no-pie"
